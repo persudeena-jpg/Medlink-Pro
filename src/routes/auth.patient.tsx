@@ -1,0 +1,28 @@
+import { useEffect } from "react";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { Stethoscope } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
+import { AuthCard } from "@/components/AuthForms";
+
+export const Route = createFileRoute("/auth/patient")({
+  head: () => ({ meta: [{ title: "Patient sign in — Elaathi" }] }),
+  component: PatientAuth,
+});
+
+function PatientAuth() {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => { if (!loading && user) navigate({ to: "/dashboard", replace: true }); }, [user, loading, navigate]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: "var(--gradient-hero)" }}>
+      <div className="w-full max-w-md">
+        <Link to="/" className="flex items-center justify-center gap-2 mb-6 text-primary-foreground">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-card"><Stethoscope className="h-5 w-5 text-primary" /></div>
+          <span className="text-xl font-bold">Elaathi</span>
+        </Link>
+        <AuthCard role="patient" title="Patient portal" subtitle="Book consultations and order medicines." />
+      </div>
+    </div>
+  );
+}
